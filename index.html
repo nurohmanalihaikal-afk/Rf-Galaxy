@@ -1,195 +1,307 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>RF Online 3D</title>
+<title>RISING FORCE • RF WEB</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#050811;color:#e2e8f0;touch-action:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#0b0e14;color:#f3f4f6;touch-action:none}
 #cv{position:fixed;inset:0;z-index:1}
-.box{background:linear-gradient(180deg,rgba(16,24,39,.94),rgba(9,13,22,.96));border:1px solid #3b82f6;box-shadow:0 0 12px rgba(37,99,235,.25);border-radius:6px}
-.scr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle,rgba(29,78,216,.2),rgba(5,8,17,.96))}
+.scr{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(24,30,42,.82),rgba(9,11,16,.98))}
 .hid{display:none!important}
-.btn{background:linear-gradient(180deg,#1d4ed8,#1e3a8a);border:1px solid #60a5fa;color:#fff;padding:12px 22px;border-radius:4px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer}
-.rc{width:100%;max-width:400px;padding:13px;margin-bottom:10px;cursor:pointer;border-left:4px solid #3b82f6}
-#ui-l,#ui-w{position:fixed;inset:0;z-index:15;pointer-events:none}
-#ui-l{display:flex;flex-direction:column;justify-content:space-between;padding:12px}
-.mn{background:rgba(15,23,42,.92);color:#cbd5e1;border:1px solid #475569;border-radius:4px;padding:7px 9px;font-size:11px;font-weight:700;cursor:pointer;pointer-events:auto}
-.mn.act{background:#1d4ed8;border-color:#93c5fd;color:#fff}
-input{width:100%;background:#060a12;border:1px solid #3b82f6;color:#fff;padding:7px 9px;border-radius:4px;font-size:14px;font-weight:700;margin:4px 0 8px;user-select:text;-webkit-user-select:text}
-.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:6px}
-.cd{font-size:11px;color:#93c5fd;background:rgba(30,58,138,.3);border:1px solid rgba(59,130,246,.3);padding:6px;border-radius:4px;margin-bottom:8px;min-height:34px}
-.bar{width:135px;height:8px;background:#0f172a;border:1px solid #334155;border-radius:2px;overflow:hidden;margin-top:3px}
-.hp{height:100%;background:#ef4444;width:100%;transition:width .15s}
-#joy{position:fixed;bottom:22px;left:20px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(96,165,250,.35);pointer-events:auto}
-#knob{position:absolute;top:31px;left:31px;width:44px;height:44px;border-radius:50%;background:rgba(59,130,246,.75);border:2px solid #fff;pointer-events:none}
-#pad{position:fixed;bottom:20px;right:16px;display:flex;align-items:flex-end;gap:9px;pointer-events:auto}
-.col{display:flex;flex-direction:column;gap:8px}
-.sk{width:52px;height:52px;border-radius:8px;background:rgba(15,23,42,.92);border:1px solid #475569;color:#fff;font-size:10px;font-weight:700;text-align:center}
-#atk{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#ef4444,#991b1b);border:2px solid #fca5a5;color:#fff;font-weight:900;font-size:12px}
-#dmg{position:fixed;inset:0;pointer-events:none;z-index:18}
-.ft{position:absolute;font-weight:900;font-size:20px;color:#fde047;text-shadow:0 2px 5px #000;animation:up .8s ease-out forwards}
-@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
-#ld{position:fixed;inset:0;background:#050811;display:flex;align-items:center;justify-content:center;z-index:50;font-weight:800;color:#38bdf8;text-align:center;padding:20px}
+.gold-btn{background:#c58b4e;border:none;color:#111827;padding:12px 18px;font-size:13px;font-weight:800;letter-spacing:.5px;border-radius:3px;cursor:pointer;text-transform:uppercase}
+.gold-btn:active{background:#d99b5b;transform:scale(.98)}
+.dark-btn{background:rgba(20,25,34,.9);border:1px solid #374151;color:#e5e7eb;padding:9px 14px;font-size:11px;font-weight:700;border-radius:3px;cursor:pointer}
+#s-load{background:linear-gradient(180deg,#1c1917,#090a0f);align-items:center;justify-content:flex-end;padding-bottom:48px}
+.load-bar-bg{width:240px;height:8px;background:#1f2937;border-radius:2px;overflow:hidden;margin-bottom:8px}
+.load-bar-fill{width:0%;height:100%;background:#d97706;transition:width .2s}
+.login-card{width:100%;max-width:340px;margin:auto;background:rgba(20,24,31,.94);border:1px solid #2d3442;border-top:2px solid #c58b4e;padding:22px 18px;border-radius:4px}
+.rf-inp{width:100%;background:#0b0e14;border:1px solid #334155;color:#f8fafc;padding:10px 12px;font-size:13px;border-radius:3px;margin:6px 0 14px;user-select:text;-webkit-user-select:text}
+#ui-sel,#ui-create,#ui-hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+#ui-sel{display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.char-slot{background:rgba(18,22,29,.88);border:1px solid #374151;padding:12px 14px;border-radius:3px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;pointer-events:auto}
+.char-slot.filled{border-color:#c58b4e;background:linear-gradient(90deg,rgba(197,139,78,.25),rgba(18,22,29,.92))}
+.race-banner{width:100%;max-width:400px;height:112px;margin:0 auto 10px;border:1px solid #374151;border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 18px;cursor:pointer;background:linear-gradient(135deg,#171c26,#0d1017)}
+.race-banner.sel{border:2px solid #c58b4e;box-shadow:0 0 18px rgba(197,139,78,.35)}
+.race-emblem{position:absolute;left:16px;font-size:64px;opacity:.18;font-weight:900}
+#ui-create{display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.cc-wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%;margin-top:24px}
+.cc-box{background:rgba(15,19,26,.85);border:1px solid #334155;padding:10px;border-radius:3px;width:46%;max-width:210px;pointer-events:auto}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.cc-btn{background:#161b24;border:1px solid #2d3545;color:#cbd5e1;padding:7px 4px;font-size:10px;font-weight:700;text-align:center;cursor:pointer}
+.cc-btn.act{background:#c58b4e;color:#111827;border-color:#fbbf24}
+#hud-tl{position:fixed;top:8px;left:8px;display:flex;align-items:center;gap:6px;pointer-events:auto}
+#orb-lv{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#475569,#1e293b 70%,#090d16);border:2px solid #94a3b8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#fff}
+.hud-bars{width:142px;background:rgba(10,13,18,.8);border:1px solid #374151;padding:3px 5px;border-radius:3px}
+.hbar{height:9px;background:#090c10;margin-bottom:2px;position:relative;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:700}
+.hfill{position:absolute;left:0;top:0;bottom:0;transition:width .15s}
+#hud-tc{position:fixed;top:58px;left:50%;transform:translateX(-50%);width:195px;background:rgba(12,15,22,.88);border:1px solid #dc2626;padding:4px 7px;border-radius:3px;pointer-events:auto}
+@media (orientation:landscape){#hud-tc{top:8px}}
+#hud-tr{position:fixed;top:8px;right:8px;display:flex;align-items:center;gap:5px;pointer-events:auto}
+.round-ico{width:32px;height:32px;border-radius:50%;background:rgba(15,23,42,.9);border:1px solid #64748b;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fbbf24;cursor:pointer}
+#radar{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#065f46,#022c22 75%);border:3px solid #64748b;position:relative;overflow:hidden}
+#r-me{position:absolute;top:35px;left:35px;width:4px;height:4px;background:#fff;border-radius:50%}
+#r-mob{position:absolute;top:16px;left:35px;width:5px;height:5px;background:#ef4444;border-radius:50%}
+#side-icons{position:fixed;top:115px;left:8px;display:flex;flex-direction:column;gap:5px;pointer-events:auto}
+.s-ico{width:30px;height:30px;background:rgba(15,20,28,.88);border:1px solid #475569;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:12px}
+#chat-log{position:fixed;top:115px;left:44px;width:195px;font-size:9px;color:#e5e7eb;text-shadow:0 1px 3px #000;line-height:1.35}
+#mid-bar{position:fixed;bottom:108px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;pointer-events:auto}
+@media (orientation:landscape){#mid-bar{bottom:10px}}
+.hb-row{display:flex;gap:3px;background:rgba(12,15,22,.88);border:1px solid #475569;padding:3px}
+.hb-box{width:34px;height:34px;background:#111827;border:1px solid #374151;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;text-align:center;cursor:pointer;color:#f3f4f6}
+#joy{position:fixed;bottom:22px;left:16px;width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(148,163,184,.35);pointer-events:auto}
+#knob{position:absolute;top:19px;left:19px;width:36px;height:36px;border-radius:50%;background:rgba(148,163,184,.65);border:1px solid #fff;pointer-events:none}
+#exp-strip{position:fixed;bottom:4px;left:10px;font-size:8.5px;font-weight:700;color:#fbbf24;text-shadow:0 1px 2px #000}
+#cluster{position:fixed;bottom:14px;right:12px;width:130px;height:130px;pointer-events:auto}
+#btn-atk{position:absolute;right:6px;bottom:6px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#334155,#0f172a);border:2px solid #94a3b8;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+.c-btn{position:absolute;width:34px;height:34px;border-radius:50%;background:rgba(15,23,42,.92);border:1px solid #64748b;color:#e2e8f0;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.c-btn.act{border-color:#c58b4e;color:#fbbf24}
+#dmg{position:fixed;inset:0;pointer-events:none;z-index:25}
+.ft{position:absolute;font-weight:900;font-size:19px;color:#60a5fa;text-shadow:0 1px 0 #fff,0 2px 5px #000;animation:up .85s ease-out forwards}
+@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head><body>
-<div id="ld" class="hid">Memuat Map & Aset 3D...</div>
 <div id="cv"></div><div id="dmg"></div>
-
-<div id="s-t" class="scr">
-  <div style="font-size:11px;letter-spacing:3px;color:#60a5fa;font-weight:700">PLANET NOVUS</div>
-  <h1 style="font-size:34px;font-weight:900;letter-spacing:2px;margin:4px 0 24px">RF ONLINE 3D</h1>
-  <button class="btn" id="b-go">CONNECT TO NOVUS</button>
-</div>
-
-<div id="s-r" class="scr hid">
-  <div style="font-size:14px;font-weight:800;color:#60a5fa;margin-bottom:12px">SELECT YOUR RACE</div>
-  <div class="box rc" data-r="bellato"><b style="color:#60a5fa">BELLATO UNION</b><div style="font-size:11px;color:#cbd5e1;margin-top:3px">Teknologi mekanik BMAU Goliath & keseimbangan fisik/force.</div></div>
-  <div class="box rc" data-r="cora" style="border-left-color:#a855f7"><b style="color:#c084fc">HOLY ALLIANCE CORA</b><div style="font-size:11px;color:#cbd5e1;margin-top:3px">Sihir gelap Decem & summon roh pelindung Animus Paimon.</div></div>
-  <div class="box rc" data-r="accretia" style="border-left-color:#ef4444"><b style="color:#f87171">ACCRETIA EMPIRE</b><div style="font-size:11px;color:#cbd5e1;margin-top:3px">Cyborg baja dengan artileri jarak jauh Launcher & Siege Kit.</div></div>
-</div>
-
-<div id="ui-l" class="hid">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <button class="mn" id="b-bk">← Bangsa</button>
-    <div class="box" id="lt" style="font-size:11px;font-weight:800;color:#60a5fa;padding:6px 10px">LOBBY</div>
+<div id="s-load" class="scr">
+  <div style="text-align:center;margin-bottom:auto;margin-top:18vh">
+    <div style="font-size:11px;letter-spacing:4px;color:#c58b4e;font-weight:700">RISING FORCE</div>
+    <div style="font-size:36px;font-weight:900;letter-spacing:3px;color:#fff">RF <span style="font-size:14px;color:#c58b4e">WEB</span></div>
   </div>
-  <div class="box" style="max-width:410px;width:100%;margin:0 auto;padding:12px;pointer-events:auto">
-    <div style="font-size:10px;color:#94a3b8;font-weight:700">CHARACTER NAME</div>
-    <input id="cn" value="NovusHero" maxlength="16"/>
-    <div style="font-size:10px;color:#94a3b8;font-weight:700;margin-bottom:4px">BASE CLASS (JOB AWAL)</div>
-    <div class="cg" id="jl"></div>
-    <div class="cd" id="jd"></div>
-    <div style="display:flex;gap:8px">
-      <button class="mn" id="b-lw" style="flex:1">Ganti Senjata</button>
-      <button class="btn" id="b-ew" style="flex:2;padding:10px;font-size:12px">ENTER HQ (MARKAS) →</button>
-    </div>
+  <div style="text-align:center">
+    <div class="load-bar-bg"><div class="load-bar-fill" id="ld-fill"></div></div>
+    <div id="ld-txt" style="font-size:11px;font-weight:700;letter-spacing:1px;color:#d1d5db">LOADING GAME DATA... 25%</div>
   </div>
 </div>
-
-<div id="ui-w" class="hid">
-  <div style="position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between">
-    <div class="box" style="padding:7px 9px;pointer-events:auto">
-      <div id="hn" style="font-size:12px;font-weight:800;color:#60a5fa">Hero</div>
-      <div id="hj" style="font-size:10px;color:#94a3b8">Lv.55</div>
-      <div class="bar"><div class="hp"></div></div>
-    </div>
-    <div class="box" style="border-color:#dc2626;padding:7px 9px;text-align:center;pointer-events:auto">
-      <div id="bn" style="font-size:11px;font-weight:800;color:#f87171">[Boss] Belphegor</div>
-      <div class="bar"><div class="hp" id="bhp"></div></div>
-      <div id="btx" style="font-size:10px;margin-top:2px">50,000 / 50,000</div>
-    </div>
+<div id="s-login" class="scr hid">
+  <div style="align-self:flex-start"><div style="font-size:10px;letter-spacing:2px;color:#9ca3af">RISING FORCE</div><div style="font-size:28px;font-weight:900;color:#fff">RF <span style="font-size:11px;color:#c58b4e">WEB</span></div></div>
+  <div class="login-card">
+    <div style="font-size:18px;font-weight:700;margin-bottom:14px">LOGIN</div>
+    <div style="font-size:11px;color:#9ca3af">Username</div><input class="rf-inp" id="inp-user" value="NovusPlayer"/>
+    <div style="font-size:11px;color:#9ca3af">Password</div><input class="rf-inp" type="password" value="12345678"/>
+    <button class="gold-btn" id="b-login" style="width:100%">Log in</button>
+  </div><div style="height:20px"></div>
+</div>
+<div id="ui-sel" class="hid">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:17px;font-weight:700">Select Character</div><button class="dark-btn" id="b-logout" style="pointer-events:auto;padding:5px 10px">LOGOUT</button></div>
+    <div style="margin-top:10px"><div id="sel-race-lbl" style="font-size:10px;color:#c58b4e;font-weight:700">BELLATO (MALE)</div><div id="sel-name-lbl" style="font-size:22px;font-weight:700;margin:2px 0 6px">NovusHero</div><div style="display:flex;gap:20px;font-size:11px;color:#9ca3af"><div>Level <b style="color:#fff">55</b></div><div>Class <b style="color:#fff" id="sel-cls">Warrior</b></div></div></div>
   </div>
-  <div style="position:fixed;top:74px;left:10px;display:flex;flex-direction:column;gap:5px;pointer-events:auto">
-    <div id="mb" class="box" style="font-size:10px;font-weight:800;color:#38bdf8;padding:5px 8px">LOKASI: BELLATO HQ</div>
-    <button class="mn" id="b-ms">Portal: Ke Sette Desert</button>
-    <button class="mn" id="b-un" style="border-color:#f59e0b;color:#fcd34d">Panggil BMAU / Unit</button>
-    <button class="mn" id="b-ww">Ganti Senjata</button>
-    <button class="mn" id="b-tp">Teleport ke Monster</button>
-    <button class="mn" id="b-tl">← Kembali ke Lobby</button>
-  </div>
-  <div id="joy"><div id="knob"></div></div>
-  <div id="pad">
-    <div class="col"><button class="sk" id="s1">F1<br>Skill</button><button class="sk" id="s2">F2<br>AoE</button></div>
-    <div class="col"><button class="sk" id="s3">F3<br>Buff</button><button class="sk" id="s5">F4<br>Reset</button></div>
-    <button id="atk">ATTACK</button>
+  <div style="width:100%;max-width:400px;margin:0 auto">
+    <div style="font-size:10px;color:#9ca3af;margin-bottom:6px">CHARACTERS • 1 / 3</div>
+    <div class="char-slot filled"><b id="slot-nm" style="font-size:13px">NovusHero</b><span style="font-size:10px;color:#cbd5e1" id="slot-inf">Lv. 55 • Bellato ✓</span></div>
+    <div class="char-slot" id="slot-create1"><span style="color:#9ca3af;font-size:12px">+ &nbsp; Create Character</span></div>
+    <div class="char-slot" id="slot-create2"><span style="color:#9ca3af;font-size:12px">+ &nbsp; Create Character</span></div>
+    <button class="gold-btn" id="b-start-game" style="width:100%;margin-top:6px;pointer-events:auto">START</button>
   </div>
 </div>
-
+<div id="s-race" class="scr hid">
+  <div style="text-align:center"><div style="font-size:19px;font-weight:800">CHOOSE YOUR RACE</div><div style="font-size:11px;color:#9ca3af">Three civilizations. One world at war.</div></div>
+  <div style="width:100%">
+    <div class="race-banner sel" data-r="accretia"><div class="race-emblem" style="color:#eab308">⚙</div><div style="position:relative;z-index:2"><div style="font-size:18px;font-weight:800">ACCRETIA</div><div style="font-size:10px;color:#cbd5e1">Cyborg Empire • Launcher & Siege</div></div></div>
+    <div class="race-banner" data-r="bellato"><div class="race-emblem" style="color:#ef4444">☀</div><div style="position:relative;z-index:2"><div style="font-size:18px;font-weight:800">BELLATO</div><div style="font-size:10px;color:#cbd5e1">Bellato Union • BMAU Goliath</div></div></div>
+    <div class="race-banner" data-r="cora"><div class="race-emblem" style="color:#38bdf8">✦</div><div style="position:relative;z-index:2"><div style="font-size:18px;font-weight:800">CORA</div><div style="font-size:10px;color:#cbd5e1">Holy Alliance • Animus Summon</div></div></div>
+  </div>
+  <div style="display:flex;gap:10px;width:100%;max-width:400px"><button class="dark-btn" id="b-race-back" style="flex:1">BACK</button><button class="gold-btn" id="b-race-cont" style="flex:2">CONTINUE</button></div>
+</div>
+<div id="ui-create" class="hid">
+  <div style="display:flex;justify-content:space-between;align-items:center"><button class="dark-btn" id="b-cc-race" style="pointer-events:auto;padding:5px 9px;font-size:10px">CHANGE RACE</button><div id="cc-hdr" style="font-size:10px;color:#c58b4e;font-weight:700">CHARACTER CREATION</div></div>
+  <div class="cc-wrap">
+    <div class="cc-box"><div style="font-size:12px;font-weight:700">Appearance</div><div style="font-size:9px;color:#9ca3af;margin-top:4px">GENDER</div><div class="cc-grid"><div class="cc-btn act" id="g-m">MALE</div><div class="cc-btn" id="g-f">FEMALE</div></div><div class="cc-grid" style="margin-top:8px"><div class="cc-btn act">Hairstyle</div><div class="cc-btn">Face</div><div class="cc-btn">Upper</div><div class="cc-btn">Lower</div></div></div>
+    <div class="cc-box"><div style="font-size:12px;font-weight:700">Choose your class</div><div class="cc-grid" id="cc-classes"><div class="cc-btn act" data-c="Warrior">WARRIOR</div><div class="cc-btn" data-c="Ranger">RANGER</div><div class="cc-btn" data-c="Spiritualist">SPIRITUALIST</div><div class="cc-btn" data-c="Specialist">SPECIALIST</div></div><div style="font-size:9px;color:#9ca3af;margin-top:8px">NAME</div><input class="rf-inp" id="cc-name" value="NovusHero" maxlength="16" style="padding:6px 8px;font-size:11px;margin:3px 0"/><button class="gold-btn" id="b-cc-done" style="width:100%;padding:8px;font-size:10px;margin-top:4px">CREATE CHARACTER</button></div>
+  </div>
+  <div style="text-align:center;font-size:10px;color:#cbd5e1">FULL VIEW • Geser layar untuk memutar karakter</div>
+</div>
+<div id="ui-hud" class="hid">
+  <div id="hud-tl"><div id="orb-lv">55</div><div class="hud-bars"><div class="hbar"><div class="hfill" id="b-hp" style="background:#dc2626;width:100%"></div><span style="position:relative;z-index:2" id="t-hp">3037 / 3037</span></div><div class="hbar"><div class="hfill" id="b-fp" style="background:#2563eb;width:100%"></div><span style="position:relative;z-index:2" id="t-fp">382 / 382</span></div><div class="hbar" style="margin-bottom:0"><div class="hfill" style="background:#eab308;width:100%"></div><span style="position:relative;z-index:2">547 / 547</span></div></div></div>
+  <div id="hud-tc" class="hid"><div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;margin-bottom:2px"><span style="color:#f87171">55 Belphegor</span><span id="mob-pct">100%</span></div><div class="hbar" style="margin-bottom:0"><div class="hfill" id="mob-hp" style="background:#dc2626;width:100%"></div><span style="position:relative;z-index:2" id="mob-txt">50000 / 50000</span></div></div>
+  <div id="hud-tr"><div class="round-ico" id="b-portal">🌀</div><div class="round-ico" id="b-menu">☰</div><div id="radar"><div id="r-me"></div><div id="r-mob" class="hid"></div></div></div>
+  <div id="side-icons"><div class="s-ico">💬</div><div class="s-ico">📜</div><div class="s-ico">🎒</div><div class="s-ico">⚔️</div></div>
+  <div id="chat-log"><div style="color:#fbbf24" id="zone-txt">[Headquarters] Safe Zone</div><div id="sys-msg">Tap 🌀 di kanan atas untuk Portal ke Sette Desert.</div></div>
+  <div id="mid-bar"><div class="hb-row"><div class="hb-box" id="hb-1">Auto</div><div class="hb-box" id="hb-2">Slash</div><div class="hb-box" id="hb-3">Nova</div><div class="hb-box" id="hb-4">Buff</div><div class="hb-box" id="hb-5" style="border-color:#c58b4e;color:#fbbf24"><span id="u-lbl">BMAU</span></div></div><div style="display:flex;flex-direction:column;gap:3px"><div class="hb-box" id="hb-hp" style="width:30px;height:30px;border-radius:50%">HP</div><div class="hb-box" id="hb-fp" style="width:30px;height:30px;border-radius:50%">FP</div></div></div>
+  <div id="joy"><div id="knob"></div></div><div id="exp-strip">EXP. 6.5855%</div>
+  <div id="cluster"><div class="c-btn" id="c-auto" style="left:12px;bottom:86px">AUTO</div><div class="c-btn" id="c-tp" style="right:6px;bottom:86px">🎯</div><div class="c-btn" id="c-s1" style="left:8px;bottom:44px">1</div><div class="c-btn" id="c-s2" style="left:36px;bottom:70px">2</div><div class="c-btn" id="c-s3" style="left:12px;bottom:6px">3</div><div id="btn-atk">⚔️</div></div>
+</div>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const D={lobby:'assets/lobby.glb',hq:'assets/hq.glb',sette:'assets/world.glb',bellato:'assets/bellato.glb',cora:'assets/cora.glb',accretia:'assets/accretia.glb',goliath:'assets/goliath.glb',paimon:'assets/paimon.glb',siege:'assets/siege.glb',launcher:'assets/launcher.glb',shield:'assets/shield.glb',belphegor:'assets/belphegor.glb',baalhamon:'assets/baalhamon.glb'};
-const ld=new GLTFLoader(),sc=new THREE.Scene(); sc.background=new THREE.Color(0x131d31);
-const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,1500),ren=new THREE.WebGLRenderer({antialias:true});
-ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputColorSpace=THREE.SRGBColorSpace;
+
+const D = {lobby:'assets/lobby.glb',sette:'assets/world.glb',bellato:'assets/bellato.glb',cora:'assets/cora.glb',accretia:'assets/accretia.glb',goliath:'assets/goliath.glb',paimon:'assets/paimon.glb',siege:'assets/siege.glb',belphegor:'assets/belphegor.glb'};
+const ld = new GLTFLoader(), sc = new THREE.Scene();
+sc.background = new THREE.Color(0x0d1117);
+const cam = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.1, 1500);
+const ren = new THREE.WebGLRenderer({antialias:true});
+ren.setSize(innerWidth, innerHeight); ren.setPixelRatio(Math.min(devicePixelRatio,2)); ren.outputColorSpace = THREE.SRGBColorSpace;
 document.getElementById('cv').appendChild(ren.domElement);
-sc.add(new THREE.AmbientLight(0xffffff,2)); const sun=new THREE.DirectionalLight(0xfff5e4,2); sun.position.set(40,90,30); sc.add(sun);
 
-const parse=u=>new Promise((res,rej)=>ld.load(u,g=>{g.scene.traverse(o=>{if(o.isMesh&&o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;if(m.map){m.alphaTest=.25;m.transparent=false;}m.needsUpdate=true;});});res(g);},undefined,rej));
-const CLS={
-  bellato:[{n:'Warrior',d:'Petarung jarak dekat Pedang & Perisai (Berserker).'},{n:'Ranger',d:'Penembak cepat jarak jauh (Desperado).'},{n:'Spiritualist',d:'Pengguna sihir serangan & penyembuh (Holy Chandra).'},{n:'Specialist',d:'Pengemudi robot tempur raksasa BMAU Goliath.'}],
-  cora:[{n:'Warrior',d:'Ksatria pedang suci Decem (Templar).'},{n:'Ranger',d:'Pemanah lincah jarak jauh (Adventurer).'},{n:'Spiritualist',d:'Pemanggil roh Animus Paimon & sihir gelap (Grazier).'},{n:'Specialist',d:'Ahli crafting senjata & pelindung pasukan.'}],
-  accretia:[{n:'Warrior',d:'Unit tempur jarak dekat berbaja berat (Destroyer).'},{n:'Ranger',d:'Penembak spesialis Launcher & Siege Kit (Striker).'},{n:'Specialist',d:'Komandan pendukung perbaikan & turret.'},{n:'Gunner',d:'Spesialis artileri berat jarak jauh (Dementer).'}]
-};
-let mode='t',cMap='hq',race='bellato',cls=CLS.bellato[0],wpn=0,spec=false,bMax=50000,bHp=50000;
-let mObj=null,gr=[],pP=new THREE.Group(),bP=new THREE.Group(); sc.add(pP); sc.add(bP);
-let pM=null,pX=null,pA=[],aI=-1,wM=null,pet=null,petX=null,bM=null,bX=null,yaw=0,pit=.3,dst=5.5,joy={x:0,y:0};
-const rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0);
+sc.add(new THREE.HemisphereLight(0xe0f2fe, 0x64748b, 1.8));
+const sun = new THREE.DirectionalLight(0xfffbeb, 1.8); sun.position.set(50,120,40); sc.add(sun);
 
-function norm(o,h){o.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(o),sz=bx.getSize(new THREE.Vector3());o.scale.multiplyScalar(h/(sz.y||1));o.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(o),c=b2.getCenter(new THREE.Vector3());o.position.set(-c.x,-b2.min.y,-c.z);}
-function playA(k,fb=0){if(!pA.length)return;let i=pA.findIndex(a=>a.getClip().name.toLowerCase().includes(k));if(i<0)i=Math.min(fb,pA.length-1);if(i===aI)return;pA.forEach(a=>a.stop());pA[i].reset().play();aI=i;}
-function snap(o){if(!gr.length)return;rc.set(o.position.clone().add(new THREE.Vector3(0,60,0)),dn);const h=rc.intersectObjects(gr,true);if(h.length)o.position.y=h[0].point.y;}
-async function setMap(k){cMap=k;if(mObj)sc.remove(mObj);gr=[];const g=await parse(D[k]);mObj=g.scene;mObj.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(mObj),c=bx.getCenter(new THREE.Vector3());mObj.position.set(-c.x,-bx.min.y,-c.z);sc.add(mObj);mObj.updateMatrixWorld(true);mObj.traverse(o=>{if(o.isMesh)gr.push(o);});}
-async function setChar(){if(pM)pP.remove(pM);pX=null;pA=[];aI=-1;let b=D[race],h=1.85;if(mode==='w'&&spec&&race!=='cora'){b=race==='accretia'?D.siege:D.goliath;h=race==='accretia'?2.4:3.6;}const g=await parse(b);pM=g.scene;norm(pM,h);pM.traverse(o=>{if(o.isMesh&&o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m.map)m.color.setHex(0x334155);});});pP.add(pM);if(g.animations?.length){pX=new THREE.AnimationMixer(pM);pA=g.animations.map(c=>pX.clipAction(c));playA('idle',0);}await setWpn();}
-async function setWpn(){if(wM){pP.remove(wM);wM=null;}if((mode==='w'&&spec&&race!=='cora')||wpn===0)return;const g=await parse(wpn===1?D.shield:D.launcher);wM=g.scene;norm(wM,1.25);wM.position.set(.45,.95,.22);wM.rotation.x=Math.PI*.35;pP.add(wM);}
-async function setBoss(k){if(bM)bP.remove(bM);bX=null;const g=await parse(D[k]);bM=g.scene;norm(bM,4.4);bP.add(bM);if(g.animations?.length){bX=new THREE.AnimationMixer(bM);bX.clipAction(g.animations[0]).play();}bHp=bMax;document.getElementById('bn').textContent='[Target] '+k.toUpperCase();updB();}
-function updB(){document.getElementById('bhp').style.width=Math.max(0,bHp/bMax*100)+'%';document.getElementById('btx').textContent=Math.max(0,Math.floor(bHp)).toLocaleString()+' / '+bMax.toLocaleString();}
-const show=id=>['s-t','s-r','ui-l','ui-w'].forEach(x=>document.getElementById(x).classList.toggle('hid',x!==id));
-const ldOn=(on,t='')=>{const e=document.getElementById('ld');e.textContent=t;e.classList.toggle('hid',!on);};
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({color: 0x475569, roughness: 0.85}));
+floorMesh.rotation.x = -Math.PI / 2; sc.add(floorMesh);
 
-document.getElementById('b-go').onclick=()=>{mode='r';show('s-r');};
-document.querySelectorAll('.rc').forEach(c=>c.onclick=async()=>{
-  race=c.dataset.r;const L=CLS[race];cls=L[0];
-  document.getElementById('lt').textContent=race.toUpperCase()+' • CREATE CHARACTER';
-  const jl=document.getElementById('jl');jl.innerHTML='';document.getElementById('jd').textContent=cls.d;
-  L.forEach((it,i)=>{const d=document.createElement('div');d.className='mn'+(i===0?' act':'');d.style.textAlign='center';d.textContent=it.n;d.onclick=()=>{jl.querySelectorAll('.mn').forEach(x=>x.classList.remove('act'));d.classList.add('act');cls=it;document.getElementById('jd').textContent=it.d;};jl.appendChild(d);});
-  wpn=race==='accretia'?2:1;ldOn(true,'Memasuki Character Lobby...');mode='l';bP.visible=false;await setMap('lobby');pP.position.set(0,0,0);snap(pP);pP.rotation.y=0;yaw=0;pit=.2;dst=3.6;await setChar();ldOn(false);show('ui-l');
-});
-document.getElementById('b-bk').onclick=()=>{mode='r';show('s-r');};
-document.getElementById('b-lw').onclick=async()=>{wpn=(wpn+1)%3;await setWpn();};
+const hqGate = new THREE.Group();
+const gateGlow = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshBasicMaterial({color: 0x38bdf8, transparent:true, opacity:0.38, side:THREE.DoubleSide}));
+gateGlow.position.set(0, 2.5, -10); hqGate.add(gateGlow);
+const pillarL = new THREE.Mesh(new THREE.BoxGeometry(1.2, 6, 1.2), new THREE.MeshStandardMaterial({color:0x334155}));
+pillarL.position.set(-3.4, 3, -10); hqGate.add(pillarL);
+const pillarR = pillarL.clone(); pillarR.position.x = 3.4; hqGate.add(pillarR);
+sc.add(hqGate);
 
-async function goMap(mk){
-  const nm=document.getElementById('cn').value.trim()||'NovusHero';
-  ldOn(true,mk==='hq'?'Memasuki Markas (Bellato HQ)...':'Teleport ke Sette Desert...');
-  mode='w';spec=false;if(pet){sc.remove(pet);pet=null;}bP.visible=true;await setMap(mk);
-  pP.position.set(0,0,0);snap(pP);bP.position.set(0,0,-14);snap(bP);yaw=0;pit=.35;dst=6.5;
-  await setChar();await setBoss(mk==='hq'?'belphegor':'baalhamon');
-  document.getElementById('hn').textContent=nm+' ['+race.toUpperCase()+']';
-  document.getElementById('hj').textContent='Lv.55 '+cls.n;
-  document.getElementById('mb').textContent=mk==='hq'?'LOKASI: MARKAS (BELLATO HQ)':'LOKASI: SETTE DESERT';
-  document.getElementById('b-ms').textContent=mk==='hq'?'Portal: Ke Sette Desert':'Portal: Kembali ke Markas HQ';
-  document.getElementById('b-un').textContent=race==='bellato'?'Panggil BMAU Goliath':(race==='cora'?'Summon Animus Paimon':'Pasang Siege Kit');
-  ldOn(false);show('ui-w');
+const parse = u => new Promise((res, rej) => ld.load(u, g => {
+  g.scene.traverse(o => { if(o.isMesh && o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;if(m.map){m.alphaTest=.25;m.transparent=false;}m.needsUpdate=true;}); });
+  res(g);
+}, undefined, rej));
+
+let state='load', curZone='hq', race='bellato', charClass='Warrior', charName='NovusHero';
+let spec=false, autoAtk=false, pHp=3037, pMaxHp=3037, pFp=382, pMaxFp=382, bHp=50000, bMax=50000;
+let mapObj=null, grounds=[floorMesh], pPiv=new THREE.Group(), bPiv=new THREE.Group();
+sc.add(pPiv); sc.add(bPiv);
+let pM=null, pX=null, pA=[], aI=-1, pet=null, petX=null, bM=null, bX=null, yaw=0, pit=0.2, dst=4.2, joy={x:0,y:0};
+const rc = new THREE.Raycaster(), dn = new THREE.Vector3(0,-1,0);
+
+function logSys(msg){ document.getElementById('sys-msg').textContent = msg; }
+function norm(o, h){ o.updateMatrixWorld(true); const bx=new THREE.Box3().setFromObject(o), sz=bx.getSize(new THREE.Vector3()); o.scale.multiplyScalar(h/(sz.y||1)); o.updateMatrixWorld(true); const b2=new THREE.Box3().setFromObject(o), c=b2.getCenter(new THREE.Vector3()); o.position.set(-c.x,-b2.min.y,-c.z); }
+function setPose(m){
+  if(!pA.length) return;
+  if(m === 'idle_lock'){ pA.forEach(a=>a.stop()); pA[0].reset().play(); pA[0].paused=true; pA[0].time=0.02; if(pX)pX.update(0); aI=-1; return; }
+  let i = pA.findIndex(a=>a.getClip().name.toLowerCase().includes(m)); if(i<0) i=0;
+  if(i===aI && !pA[i].paused) return;
+  pA.forEach(a=>{a.stop();a.paused=false;}); pA[i].reset().play(); aI=i;
 }
-document.getElementById('b-ew').onclick=()=>goMap('hq');
-document.getElementById('b-ms').onclick=()=>goMap(cMap==='hq'?'sette':'hq');
-document.getElementById('b-tl').onclick=async()=>{ldOn(true,'Kembali ke Lobby...');mode='l';spec=false;if(pet){sc.remove(pet);pet=null;}bP.visible=false;await setMap('lobby');pP.position.set(0,0,0);snap(pP);yaw=0;pit=.2;dst=3.6;await setChar();ldOn(false);show('ui-l');};
+function getGroundY(x, z){ if(curZone!=='sette') return 0; rc.set(new THREE.Vector3(x,300,z),dn); const h=rc.intersectObjects(grounds,true); for(const it of h) if(it.point.y<30) return it.point.y; return 0; }
 
-function fx(p,c,s=4){const m=new THREE.Mesh(new THREE.SphereGeometry(.4,12,12),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85}));m.position.copy(p).add(new THREE.Vector3(0,1.3,0));sc.add(m);let t=0;const iv=setInterval(()=>{t+=.09;m.scale.setScalar(1+t*s);m.material.opacity=Math.max(0,.85-t);if(t>=1){clearInterval(iv);sc.remove(m);}},25);}
-function pop(v,p){const x=p.clone().add(new THREE.Vector3(0,3.2,0)).project(cam);if(x.z>1)return;const e=document.createElement('div');e.className='ft';e.style.left=((x.x*.5+.5)*innerWidth-25)+'px';e.style.top=((-x.y*.5+.5)*innerHeight)+'px';e.textContent='-'+v;document.getElementById('dmg').appendChild(e);setTimeout(()=>e.remove(),800);}
-function hit(tp){playA('atk',1);setTimeout(()=>playA('idle',0),700);if(tp==='b'){fx(pP.position,0x38bdf8,3.2);return;}const d=pP.position.distanceTo(bP.position);fx(d<14?bP.position:pP.position,tp==='a'?0xf97316:0xfacc15,tp==='a'?5.5:3);if(d<14){const dmg=Math.floor(((tp==='a'?4200:(tp==='s'?2600:1300))+Math.random()*500)*(spec?2.2:1));bHp-=dmg;pop(dmg,bP.position);if(bHp<=0){fx(bP.position,0xff0000,8);setTimeout(()=>{bHp=bMax;updB();},1400);}updB();}}
-document.getElementById('b-ww').onclick=async()=>{wpn=(wpn+1)%3;await setWpn();};
-document.getElementById('b-tp').onclick=()=>{pP.position.copy(bP.position).add(new THREE.Vector3(0,0,5.5));snap(pP);};
-document.getElementById('b-un').onclick=async()=>{spec=!spec;if(pet){sc.remove(pet);pet=null;petX=null;}if(race==='cora'){if(spec){const g=await parse(D.paimon);pet=g.scene;norm(pet,2.3);pet.position.copy(pP.position).add(new THREE.Vector3(-1.8,0,-1.2));sc.add(pet);if(g.animations?.length){petX=new THREE.AnimationMixer(pet);petX.clipAction(g.animations[0]).play();}}}else await setChar();};
-document.getElementById('atk').onclick=()=>hit('k');
-document.getElementById('s1').onclick=()=>hit('s');
-document.getElementById('s2').onclick=()=>hit('a');
-document.getElementById('s3').onclick=()=>hit('b');
-document.getElementById('s5').onclick=()=>{pP.position.set(0,0,0);snap(pP);};
+async function setEnv(z){
+  curZone=z; if(mapObj){sc.remove(mapObj);mapObj=null;} grounds=[floorMesh];
+  hqGate.visible=(z==='hq'); bPiv.visible=(z==='sette'); floorMesh.visible=(z==='hq'||z==='sette');
+  document.getElementById('hud-tc').classList.toggle('hid', z!=='sette');
+  document.getElementById('r-mob').classList.toggle('hid', z!=='sette');
+  if(z==='sel'){ sc.background.setHex(0x0d1117); }
+  else if(z==='create'){ sc.background.setHex(0x2b2118); const g=await parse(D.lobby); mapObj=g.scene; mapObj.updateMatrixWorld(true); const bx=new THREE.Box3().setFromObject(mapObj),sz=bx.getSize(new THREE.Vector3()); mapObj.scale.multiplyScalar(22/(Math.max(sz.x,sz.z)||1)); mapObj.updateMatrixWorld(true); const b2=new THREE.Box3().setFromObject(mapObj),c2=b2.getCenter(new THREE.Vector3()); mapObj.position.set(-c2.x,-b2.min.y,-c2.z); sc.add(mapObj); }
+  else if(z==='hq'){ sc.background.setHex(0x5279a3); floorMesh.material.color.setHex(0x64748b); }
+  else if(z==='sette'){ sc.background.setHex(0x6c93bd); floorMesh.material.color.setHex(0x8c7853); const g=await parse(D.sette); mapObj=g.scene; mapObj.updateMatrixWorld(true); const bx=new THREE.Box3().setFromObject(mapObj),sz=bx.getSize(new THREE.Vector3()); mapObj.scale.multiplyScalar(170/(Math.max(sz.x,sz.z)||1)); mapObj.updateMatrixWorld(true); const b2=new THREE.Box3().setFromObject(mapObj),c2=b2.getCenter(new THREE.Vector3()); mapObj.position.set(-c2.x,-b2.min.y,-c2.z); sc.add(mapObj); mapObj.updateMatrixWorld(true); mapObj.traverse(o=>{if(o.isMesh)grounds.push(o);}); }
+}
+
+async function loadCharModel(){
+  if(pM) pPiv.remove(pM); pX=null; pA=[]; aI=-1;
+  let b=D[race], h=1.85;
+  if(state==='hud' && spec && race!=='cora'){ b=race==='accretia'?D.siege:D.goliath; h=race==='accretia'?2.4:3.5; }
+  const g=await parse(b); pM=g.scene; norm(pM,h);
+  pM.traverse(o=>{if(o.isMesh&&o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m.map)m.color.setHex(0x334155);});});
+  pPiv.add(pM);
+  if(g.animations?.length){ pX=new THREE.AnimationMixer(pM); pA=g.animations.map(c=>pX.clipAction(c)); setPose('idle_lock'); }
+}
+
+async function loadBossModel(){
+  if(bM) bPiv.remove(bM); bX=null;
+  const g=await parse(D.belphegor); bM=g.scene; norm(bM,4.2); bPiv.add(bM);
+  if(g.animations?.length){ bX=new THREE.AnimationMixer(bM); bX.clipAction(g.animations[0]).play(); }
+  bHp=bMax; updBars();
+}
+
+function updBars(){
+  document.getElementById('b-hp').style.width=(pHp/pMaxHp*100)+'%'; document.getElementById('t-hp').textContent=`${pHp} / ${pMaxHp}`;
+  document.getElementById('b-fp').style.width=(pFp/pMaxFp*100)+'%'; document.getElementById('t-fp').textContent=`${pFp} / ${pMaxFp}`;
+  const pct=Math.max(0,Math.ceil(bHp/bMax*100));
+  document.getElementById('mob-hp').style.width=pct+'%'; document.getElementById('mob-pct').textContent=pct+'%'; document.getElementById('mob-txt').textContent=`${Math.max(0,Math.floor(bHp))} / ${bMax}`;
+}
+const showOnly = id => ['s-load','s-login','ui-sel','s-race','ui-create','ui-hud'].forEach(x=>document.getElementById(x).classList.toggle('hid',x!==id));
+
+let pctLoad=0;
+const ldIv=setInterval(()=>{ pctLoad+=25; document.getElementById('ld-fill').style.width=pctLoad+'%'; document.getElementById('ld-txt').textContent=`LOADING GAME DATA... ${pctLoad}%`; if(pctLoad>=100){clearInterval(ldIv);setTimeout(()=>{state='login';showOnly('s-login');},200);} },200);
+
+async function goSelectChar(){
+  state='sel'; await setEnv('sel'); pPiv.position.set(0,0,0); pPiv.rotation.y=0; yaw=0; pit=0.14; dst=3.1; await loadCharModel();
+  document.getElementById('sel-race-lbl').textContent=race.toUpperCase()+' (MALE)';
+  document.getElementById('sel-name-lbl').textContent=charName; document.getElementById('sel-cls').textContent=charClass;
+  document.getElementById('slot-nm').textContent=charName; document.getElementById('slot-inf').textContent=`Lv. 55 • ${race.toUpperCase()} ✓`;
+  showOnly('ui-sel');
+}
+document.getElementById('b-login').onclick=goSelectChar;
+document.getElementById('b-logout').onclick=()=>{state='login';showOnly('s-login');};
+document.getElementById('slot-create1').onclick=()=>{state='race';showOnly('s-race');};
+document.getElementById('slot-create2').onclick=()=>{state='race';showOnly('s-race');};
+document.querySelectorAll('.race-banner').forEach(b=>b.onclick=()=>{document.querySelectorAll('.race-banner').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');race=b.dataset.r;});
+document.getElementById('b-race-back').onclick=goSelectChar;
+
+async function goCreateChar(){
+  state='create'; await setEnv('create'); pPiv.position.set(0,0,0); pPiv.rotation.y=0; yaw=0; pit=0.15; dst=3.3; await loadCharModel();
+  document.getElementById('cc-hdr').textContent=`CHARACTER CREATION • ${race.toUpperCase()}`; showOnly('ui-create');
+}
+document.getElementById('b-race-cont').onclick=goCreateChar;
+document.getElementById('b-cc-race').onclick=()=>{state='race';showOnly('s-race');};
+document.querySelectorAll('#cc-classes .cc-btn').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('#cc-classes .cc-btn').forEach(x=>x.classList.remove('act'));btn.classList.add('act');charClass=btn.dataset.c;});
+document.getElementById('g-m').onclick=()=>{document.getElementById('g-m').classList.add('act');document.getElementById('g-f').classList.remove('act');};
+document.getElementById('g-f').onclick=()=>{document.getElementById('g-f').classList.add('act');document.getElementById('g-m').classList.remove('act');};
+document.getElementById('b-cc-done').onclick=async()=>{charName=document.getElementById('cc-name').value.trim()||'NovusHero';await goSelectChar();};
+
+async function enterZone(z){
+  state='hud'; spec=false; autoAtk=false; document.getElementById('c-auto').classList.remove('act');
+  if(pet){sc.remove(pet);pet=null;} await setEnv(z); pPiv.position.set(0,getGroundY(0,0),0); yaw=0; pit=0.34; dst=5.8; await loadCharModel();
+  document.getElementById('u-lbl').textContent=race==='bellato'?'BMAU':(race==='cora'?'Animus':'Siege');
+  if(z==='sette'){ bPiv.position.set(0,getGroundY(0,-14),-14); await loadBossModel(); document.getElementById('zone-txt').textContent='[Sette Desert] War Zone'; logSys('Pit Boss Belphegor muncul! Ketuk 🌀 untuk kembali ke Markas.'); }
+  else { document.getElementById('zone-txt').textContent=`[Headquarters ${race.toUpperCase()}] Safe Zone`; logSys('Berada di Markas HQ. Ketuk 🌀 di kanan atas untuk ke Sette Desert.'); }
+  showOnly('ui-hud');
+}
+document.getElementById('b-start-game').onclick=()=>enterZone('hq');
+document.getElementById('b-portal').onclick=()=>enterZone(curZone==='hq'?'sette':'hq');
+document.getElementById('b-menu').onclick=goSelectChar;
+
+function fx(p,c,s=3.5){const m=new THREE.Mesh(new THREE.SphereGeometry(.38,12,12),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85}));m.position.copy(p).add(new THREE.Vector3(0,1.2,0));sc.add(m);let t=0;const iv=setInterval(()=>{t+=.09;m.scale.setScalar(1+t*s);m.material.opacity=Math.max(0,.85-t);if(t>=1){clearInterval(iv);sc.remove(m);}},25);}
+function pop(v,p){const x=p.clone().add(new THREE.Vector3(0,3.1,0)).project(cam);if(x.z>1)return;const e=document.createElement('div');e.className='ft';e.style.left=((x.x*.5+.5)*innerWidth-20)+'px';e.style.top=((-x.y*.5+.5)*innerHeight)+'px';e.textContent=v;document.getElementById('dmg').appendChild(e);setTimeout(()=>e.remove(),850);}
+
+function atk(tp){
+  setPose('atk'); setTimeout(()=>{if(Math.hypot(joy.x,joy.y)<=0.14)setPose('idle_lock');},650);
+  if(tp==='buff'){pFp=Math.max(0,pFp-40);updBars();fx(pPiv.position,0x38bdf8,3);logSys('Force Buff aktif.');return;}
+  if(curZone!=='sette'){fx(pPiv.position,0xfacc15,2.2);logSys('Zona Aman Markas! Ketuk 🌀 untuk ke Sette Desert.');return;}
+  if(pPiv.position.distanceTo(bPiv.position)>12) pPiv.position.set(bPiv.position.x,getGroundY(bPiv.position.x,bPiv.position.z+4.5),bPiv.position.z+4.5);
+  pPiv.lookAt(bPiv.position.x,pPiv.position.y,bPiv.position.z);
+  if(tp!=='basic') pFp=Math.max(0,pFp-50);
+  fx(bPiv.position,tp==='aoe'?0xf97316:0x60a5fa,tp==='aoe'?5:2.8);
+  const dmg=Math.floor(((tp==='aoe'?4200:(tp==='sk'?2600:1250))+Math.random()*450)*(spec?2.2:1));
+  bHp-=dmg; pop(dmg,bPiv.position);
+  if(bHp<=0){fx(bPiv.position,0xff0000,8);logSys('Belphegor dikalahkan! EXP +1420.');setTimeout(()=>{bHp=bMax;updBars();},1500);}
+  updBars();
+}
+document.getElementById('btn-atk').onclick=()=>atk('basic');
+document.getElementById('c-s1').onclick=()=>atk('sk');
+document.getElementById('c-s2').onclick=()=>atk('aoe');
+document.getElementById('c-s3').onclick=()=>atk('buff');
+document.getElementById('c-auto').onclick=()=>{autoAtk=!autoAtk;document.getElementById('c-auto').classList.toggle('act',autoAtk);};
+document.getElementById('c-tp').onclick=()=>{if(curZone==='sette')pPiv.position.set(bPiv.position.x,getGroundY(bPiv.position.x,bPiv.position.z+4.5),bPiv.position.z+4.5);};
+document.getElementById('hb-1').onclick=()=>{autoAtk=!autoAtk;document.getElementById('c-auto').classList.toggle('act',autoAtk);};
+document.getElementById('hb-2').onclick=()=>atk('sk');
+document.getElementById('hb-3').onclick=()=>atk('aoe');
+document.getElementById('hb-4').onclick=()=>atk('buff');
+document.getElementById('hb-5').onclick=async()=>{
+  spec=!spec; if(pet){sc.remove(pet);pet=null;petX=null;}
+  if(race==='cora'){if(spec){const g=await parse(D.paimon);pet=g.scene;norm(pet,2.3);pet.position.copy(pPiv.position).add(new THREE.Vector3(-1.8,0,-1.2));sc.add(pet);if(g.animations?.length){petX=new THREE.AnimationMixer(pet);petX.clipAction(g.animations[0]).play();}}}
+  else await loadCharModel();
+};
+document.getElementById('hb-hp').onclick=()=>{pHp=Math.min(pMaxHp,pHp+1000);updBars();fx(pPiv.position,0xef4444,2);};
+document.getElementById('hb-fp').onclick=()=>{pFp=Math.min(pMaxFp,pFp+150);updBars();fx(pPiv.position,0x3b82f6,2);};
+setInterval(()=>{if(state==='hud'&&autoAtk&&curZone==='sette')atk('basic');},1300);
 
 const jz=document.getElementById('joy'),kb=document.getElementById('knob');let jId=null;
 jz.addEventListener('touchstart',e=>{e.preventDefault();jId=e.changedTouches[0].identifier;mvJ(e.changedTouches[0]);},{passive:false});
 jz.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===jId)mvJ(t);},{passive:false});
-const endJ=e=>{for(const t of e.changedTouches)if(t.identifier===jId){jId=null;joy={x:0,y:0};kb.style.transform='translate(0,0)';}};
+const endJ=e=>{for(const t of e.changedTouches)if(t.identifier===jId){jId=null;joy={x:0,y:0};kb.style.transform='translate(0,0)';setPose('idle_lock');}};
 jz.addEventListener('touchend',endJ);jz.addEventListener('touchcancel',endJ);
-function mvJ(t){const r=jz.getBoundingClientRect();let dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),ds=Math.hypot(dx,dy);if(ds>36){dx=dx/ds*36;dy=dy/ds*36;}kb.style.transform=`translate(${dx}px,${dy}px)`;joy={x:dx/36,y:dy/36};}
+function mvJ(t){const r=jz.getBoundingClientRect();let dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),ds=Math.hypot(dx,dy);if(ds>24){dx=dx/ds*24;dy=dy/ds*24;}kb.style.transform=`translate(${dx}px,${dy}px)`;joy={x:dx/24,y:dy/24};}
 let cId=null,lx=0,ly=0;
 ren.domElement.addEventListener('touchstart',e=>{cId=e.changedTouches[0].identifier;lx=e.changedTouches[0].clientX;ly=e.changedTouches[0].clientY;});
-ren.domElement.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(t.identifier===cId){yaw-=(t.clientX-lx)*.008;pit=Math.max(.08,Math.min(1.15,pit+(t.clientY-ly)*.006));lx=t.clientX;ly=t.clientY;}});
+ren.domElement.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(t.identifier===cId){yaw-=(t.clientX-lx)*.008;pit=Math.max(.1,Math.min(1.2,pit+(t.clientY-ly)*.006));lx=t.clientX;ly=t.clientY;}});
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
 
 const clk=new THREE.Clock();
 (function loop(){
   requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);
-  if(pX)pX.update(dt);if(bX)bX.update(dt);if(petX)petX.update(dt);
-  if(mode==='w'){
+  if(pX&&aI!==-1)pX.update(dt); if(bX)bX.update(dt); if(petX)petX.update(dt);
+  if(state==='hud'){
     const sp=spec?8.5:6.2;
-    if(Math.hypot(joy.x,joy.y)>.12){const ang=yaw+Math.atan2(-joy.x,-joy.y);pP.rotation.y=ang;pP.position.x+=Math.sin(ang)*sp*dt;pP.position.z+=Math.cos(ang)*sp*dt;snap(pP);playA('run',1);}
-    else if(aI!==-1&&pA[aI]?.getClip().name.toLowerCase().includes('run'))playA('idle',0);
-    if(pet){pet.position.lerp(pP.position.clone().add(new THREE.Vector3(-1.8,0,-1.5)),3*dt);snap(pet);pet.lookAt(pP.position.x,pet.position.y,pP.position.z);}
-    if(bM)bP.lookAt(pP.position.x,bP.position.y,pP.position.z);
+    if(Math.hypot(joy.x,joy.y)>.14){const ang=yaw+Math.atan2(-joy.x,-joy.y);pPiv.rotation.y=ang;pPiv.position.x+=Math.sin(ang)*sp*dt;pPiv.position.z+=Math.cos(ang)*sp*dt;pPiv.position.y=getGroundY(pPiv.position.x,pPiv.position.z);setPose('run');}
+    if(pet){pet.position.lerp(pPiv.position.clone().add(new THREE.Vector3(-1.8,0,-1.5)),3*dt);pet.position.y=getGroundY(pet.position.x,pet.position.z);pet.lookAt(pPiv.position.x,pet.position.y,pPiv.position.z);}
+    if(curZone==='sette'&&bM){bPiv.lookAt(pPiv.position.x,bPiv.position.y,pPiv.position.z);const rx=Math.max(-30,Math.min(30,(bPiv.position.x-pPiv.position.x)*1.6)),rz=Math.max(-30,Math.min(30,(bPiv.position.z-pPiv.position.z)*1.6));document.getElementById('r-mob').style.transform=`translate(${rx}px,${rz}px)`;}
   }
-  const lk=pP.position.clone().add(new THREE.Vector3(0,mode==='l'?1:(spec?2.1:1.3),0));
+  const lk=pPiv.position.clone().add(new THREE.Vector3(0,(state==='sel'||state==='create')?1.0:(spec?2.1:1.3),0));
   cam.position.set(lk.x+Math.sin(yaw)*Math.cos(pit)*dst,lk.y+Math.sin(pit)*dst,lk.z+Math.cos(yaw)*Math.cos(pit)*dst);
   cam.lookAt(lk);ren.render(sc,cam);
 })();

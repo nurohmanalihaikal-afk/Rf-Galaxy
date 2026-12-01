@@ -1,307 +1,196 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>RF Online 3D - Novus</title>
+<title>RF Online 3D</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#070b14;color:#f1f5f9;touch-action:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#050811;color:#e2e8f0;touch-action:none}
 #cv{position:fixed;inset:0;z-index:1}
-.scr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle,rgba(15,23,42,.75),rgba(5,8,17,.96))}
+.box{background:linear-gradient(180deg,rgba(16,24,39,.94),rgba(9,13,22,.96));border:1px solid #3b82f6;box-shadow:0 0 12px rgba(37,99,235,.25);border-radius:6px}
+.scr{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle,rgba(29,78,216,.2),rgba(5,8,17,.96))}
 .hid{display:none!important}
-.btn{background:#2563eb;border:1px solid #60a5fa;color:#fff;padding:14px 28px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;position:relative;z-index:25}
-.card{background:rgba(15,23,42,.92);border:2px solid #334155;border-radius:10px;padding:12px;width:100%;max-width:400px;margin-bottom:10px;cursor:pointer}
-.card:active{border-color:#38bdf8}
-#ui-lobby,#ui-world{position:fixed;inset:0;z-index:15;pointer-events:none}
-#ui-lobby{display:flex;flex-direction:column;justify-content:space-between;padding:12px}
-.box{background:rgba(13,18,28,.88);border:1px solid #334155;border-radius:10px;padding:10px;pointer-events:auto}
-.mini{background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer}
-.mini.act{background:#2563eb;border-color:#93c5fd;color:#fff}
-input{width:100%;background:#0f172a;border:1px solid #475569;color:#fff;padding:7px 9px;border-radius:6px;font-size:14px;font-weight:700;margin:4px 0 8px;user-select:text;-webkit-user-select:text}
-.jobs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
-#joy{position:fixed;bottom:20px;left:20px;width:115px;height:115px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);pointer-events:auto}
-#knob{position:absolute;top:33px;left:33px;width:46px;height:46px;border-radius:50%;background:rgba(96,165,250,.7);border:2px solid #fff;pointer-events:none}
-#pad{position:fixed;bottom:18px;right:16px;display:grid;grid-template-columns:repeat(3,58px);gap:7px;pointer-events:auto}
-.sk{width:58px;height:58px;border-radius:10px;background:rgba(15,23,42,.9);border:2px solid #475569;color:#fff;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#atk{grid-column:3;grid-row:2;border-radius:50%;background:#b91c1c;border-color:#fca5a5}
-.bar{width:140px;height:9px;background:#1e293b;border-radius:4px;overflow:hidden;margin-top:3px}
+.btn{background:linear-gradient(180deg,#1d4ed8,#1e3a8a);border:1px solid #60a5fa;color:#fff;padding:12px 22px;border-radius:4px;font-size:13px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.rc{width:100%;max-width:400px;padding:13px;margin-bottom:10px;cursor:pointer;border-left:4px solid #3b82f6}
+#ui-l,#ui-w{position:fixed;inset:0;z-index:15;pointer-events:none}
+#ui-l{display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.mn{background:rgba(15,23,42,.92);color:#cbd5e1;border:1px solid #475569;border-radius:4px;padding:7px 9px;font-size:11px;font-weight:700;cursor:pointer;pointer-events:auto}
+.mn.act{background:#1d4ed8;border-color:#93c5fd;color:#fff}
+input{width:100%;background:#060a12;border:1px solid #3b82f6;color:#fff;padding:7px 9px;border-radius:4px;font-size:14px;font-weight:700;margin:4px 0 8px;user-select:text;-webkit-user-select:text}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:6px}
+.cd{font-size:11px;color:#93c5fd;background:rgba(30,58,138,.3);border:1px solid rgba(59,130,246,.3);padding:6px;border-radius:4px;margin-bottom:8px;min-height:34px}
+.bar{width:135px;height:8px;background:#0f172a;border:1px solid #334155;border-radius:2px;overflow:hidden;margin-top:3px}
 .hp{height:100%;background:#ef4444;width:100%;transition:width .15s}
+#joy{position:fixed;bottom:22px;left:20px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(96,165,250,.35);pointer-events:auto}
+#knob{position:absolute;top:31px;left:31px;width:44px;height:44px;border-radius:50%;background:rgba(59,130,246,.75);border:2px solid #fff;pointer-events:none}
+#pad{position:fixed;bottom:20px;right:16px;display:flex;align-items:flex-end;gap:9px;pointer-events:auto}
+.col{display:flex;flex-direction:column;gap:8px}
+.sk{width:52px;height:52px;border-radius:8px;background:rgba(15,23,42,.92);border:1px solid #475569;color:#fff;font-size:10px;font-weight:700;text-align:center}
+#atk{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#ef4444,#991b1b);border:2px solid #fca5a5;color:#fff;font-weight:900;font-size:12px}
 #dmg{position:fixed;inset:0;pointer-events:none;z-index:18}
 .ft{position:absolute;font-weight:900;font-size:20px;color:#fde047;text-shadow:0 2px 5px #000;animation:up .8s ease-out forwards}
 @keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
-#ld{position:fixed;inset:0;background:#070b14;display:flex;align-items:center;justify-content:center;z-index:50;font-weight:800;color:#38bdf8;padding:20px;text-align:center}
-#err{position:fixed;top:0;left:0;right:0;background:#991b1b;color:#fff;font-size:11px;padding:6px;z-index:99;display:none}
+#ld{position:fixed;inset:0;background:#050811;display:flex;align-items:center;justify-content:center;z-index:50;font-weight:800;color:#38bdf8;text-align:center;padding:20px}
 </style>
-<script>
-window.onerror = function(m,u,l){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='ERR L'+l+': '+m;}};
-</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head><body>
-<div id="err"></div>
-<div id="ld" class="hid">Memuat Dunia 3D...</div>
+<div id="ld" class="hid">Memuat Map & Aset 3D...</div>
 <div id="cv"></div><div id="dmg"></div>
 
-<div id="s-title" class="scr">
-  <h1 style="font-size:32px;color:#38bdf8;letter-spacing:2px">RF ONLINE</h1>
-  <p style="font-size:12px;color:#94a3b8;margin:6px 0 24px">RISING FORCE • MOBILE 3D SANDBOX</p>
-  <button class="btn" id="b-start" onclick="window.goRace && window.goRace()">ENTER SERVER (NOVUS)</button>
+<div id="s-t" class="scr">
+  <div style="font-size:11px;letter-spacing:3px;color:#60a5fa;font-weight:700">PLANET NOVUS</div>
+  <h1 style="font-size:34px;font-weight:900;letter-spacing:2px;margin:4px 0 24px">RF ONLINE 3D</h1>
+  <button class="btn" id="b-go">CONNECT TO NOVUS</button>
 </div>
 
-<div id="s-race" class="scr hid">
-  <h3 style="color:#38bdf8;margin-bottom:12px">PILIH BANGSA (SELECT RACE)</h3>
-  <div class="card" data-r="bellato"><b style="color:#60a5fa">Bellato Union</b><div style="font-size:12px;color:#cbd5e1;margin-top:3px">Robot tempur raksasa BMAU Goliath & keseimbangan fisik/force.</div></div>
-  <div class="card" data-r="cora"><b style="color:#c084fc">Holy Alliance Cora</b><div style="font-size:12px;color:#cbd5e1;margin-top:3px">Kekuatan sihir Decem & summon roh Animus Paimon.</div></div>
-  <div class="card" data-r="accretia"><b style="color:#f87171">Accretia Empire</b><div style="font-size:12px;color:#cbd5e1;margin-top:3px">Cyborg mekanis dengan senjata berat Launcher & Siege Kit.</div></div>
+<div id="s-r" class="scr hid">
+  <div style="font-size:14px;font-weight:800;color:#60a5fa;margin-bottom:12px">SELECT YOUR RACE</div>
+  <div class="box rc" data-r="bellato"><b style="color:#60a5fa">BELLATO UNION</b><div style="font-size:11px;color:#cbd5e1;margin-top:3px">Teknologi mekanik BMAU Goliath & keseimbangan fisik/force.</div></div>
+  <div class="box rc" data-r="cora" style="border-left-color:#a855f7"><b style="color:#c084fc">HOLY ALLIANCE CORA</b><div style="font-size:11px;color:#cbd5e1;margin-top:3px">Sihir gelap Decem & summon roh pelindung Animus Paimon.</div></div>
+  <div class="box rc" data-r="accretia" style="border-left-color:#ef4444"><b style="color:#f87171">ACCRETIA EMPIRE</b><div style="font-size:11px;color:#cbd5e1;margin-top:3px">Cyborg baja dengan artileri jarak jauh Launcher & Siege Kit.</div></div>
 </div>
 
-<div id="ui-lobby" class="hid">
+<div id="ui-l" class="hid">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <button class="mini" id="b-race">← Bangsa</button>
-    <div class="box" id="l-title" style="font-size:12px;font-weight:800;color:#38bdf8;padding:6px 10px">LOBBY</div>
+    <button class="mn" id="b-bk">← Bangsa</button>
+    <div class="box" id="lt" style="font-size:11px;font-weight:800;color:#60a5fa;padding:6px 10px">LOBBY</div>
   </div>
-  <div class="box" style="max-width:400px;width:100%;margin:0 auto">
-    <div style="font-size:11px;color:#94a3b8;font-weight:700">NAMA KARAKTER</div>
-    <input id="c-name" value="NovusHero" maxlength="16"/>
-    <div style="font-size:11px;color:#94a3b8;font-weight:700;margin-bottom:4px">PILIH JOB / CLASS</div>
-    <div class="jobs" id="j-list"></div>
+  <div class="box" style="max-width:410px;width:100%;margin:0 auto;padding:12px;pointer-events:auto">
+    <div style="font-size:10px;color:#94a3b8;font-weight:700">CHARACTER NAME</div>
+    <input id="cn" value="NovusHero" maxlength="16"/>
+    <div style="font-size:10px;color:#94a3b8;font-weight:700;margin-bottom:4px">BASE CLASS (JOB AWAL)</div>
+    <div class="cg" id="jl"></div>
+    <div class="cd" id="jd"></div>
     <div style="display:flex;gap:8px">
-      <button class="mini" id="b-lwpn" style="flex:1">Senjata</button>
-      <button class="btn" id="b-world" style="flex:2;padding:9px;font-size:13px">ENTER WORLD →</button>
+      <button class="mn" id="b-lw" style="flex:1">Ganti Senjata</button>
+      <button class="btn" id="b-ew" style="flex:2;padding:10px;font-size:12px">ENTER HQ (MARKAS) →</button>
     </div>
   </div>
 </div>
 
-<div id="ui-world" class="hid">
+<div id="ui-w" class="hid">
   <div style="position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between">
-    <div class="box">
-      <div id="h-name" style="font-size:12px;font-weight:800;color:#60a5fa">Hero</div>
-      <div id="h-job" style="font-size:10px;color:#94a3b8">Lv.55</div>
+    <div class="box" style="padding:7px 9px;pointer-events:auto">
+      <div id="hn" style="font-size:12px;font-weight:800;color:#60a5fa">Hero</div>
+      <div id="hj" style="font-size:10px;color:#94a3b8">Lv.55</div>
       <div class="bar"><div class="hp"></div></div>
     </div>
-    <div class="box" style="border-color:#7f1d1d;text-align:center">
-      <div id="b-name" style="font-size:11px;font-weight:800;color:#f87171">[Boss] Belphegor</div>
-      <div class="bar"><div class="hp" id="b-hp"></div></div>
-      <div id="b-txt" style="font-size:10px;margin-top:2px">50,000 / 50,000</div>
+    <div class="box" style="border-color:#dc2626;padding:7px 9px;text-align:center;pointer-events:auto">
+      <div id="bn" style="font-size:11px;font-weight:800;color:#f87171">[Boss] Belphegor</div>
+      <div class="bar"><div class="hp" id="bhp"></div></div>
+      <div id="btx" style="font-size:10px;margin-top:2px">50,000 / 50,000</div>
     </div>
   </div>
   <div style="position:fixed;top:74px;left:10px;display:flex;flex-direction:column;gap:5px;pointer-events:auto">
-    <button class="mini" id="b-tolobby">← Lobby</button>
-    <button class="mini" id="b-wwpn">Ganti Senjata</button>
-    <button class="mini" id="b-bsw">Ganti Boss</button>
-    <button class="mini" id="b-tp">Teleport ke Boss</button>
+    <div id="mb" class="box" style="font-size:10px;font-weight:800;color:#38bdf8;padding:5px 8px">LOKASI: BELLATO HQ</div>
+    <button class="mn" id="b-ms">Portal: Ke Sette Desert</button>
+    <button class="mn" id="b-un" style="border-color:#f59e0b;color:#fcd34d">Panggil BMAU / Unit</button>
+    <button class="mn" id="b-ww">Ganti Senjata</button>
+    <button class="mn" id="b-tp">Teleport ke Monster</button>
+    <button class="mn" id="b-tl">← Kembali ke Lobby</button>
   </div>
   <div id="joy"><div id="knob"></div></div>
   <div id="pad">
-    <button class="sk" id="sk1">F1<br>Skill</button>
-    <button class="sk" id="sk2">F2<br>AoE</button>
-    <button class="sk" id="sk3">F3<br>Buff</button>
-    <button class="sk" id="sk4">F4<br><span id="l-sk4">Unit</span></button>
-    <button class="sk" id="sk5">F5<br>Reset</button>
-    <button class="sk" id="atk">ATTACK</button>
+    <div class="col"><button class="sk" id="s1">F1<br>Skill</button><button class="sk" id="s2">F2<br>AoE</button></div>
+    <div class="col"><button class="sk" id="s3">F3<br>Buff</button><button class="sk" id="s5">F4<br>Reset</button></div>
+    <button id="atk">ATTACK</button>
   </div>
 </div>
 
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-
-const D = {
-  lobby:'assets/lobby.glb', world:'assets/world.glb',
-  bellato:'assets/bellato.glb', cora:'assets/cora.glb', accretia:'assets/accretia.glb',
-  goliath:'assets/goliath.glb', paimon:'assets/paimon.glb', siege:'assets/siege.glb',
-  launcher:'assets/launcher.glb', shield:'assets/shield.glb',
-  belphegor:'assets/belphegor.glb', baalhamon:'assets/baalhamon.glb'
-};
-
-const ld = new GLTFLoader(), sc = new THREE.Scene();
-sc.background = new THREE.Color(0x0b1220);
-const cam = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 1000);
-const ren = new THREE.WebGLRenderer({antialias:true});
-ren.setSize(innerWidth, innerHeight); ren.setPixelRatio(Math.min(devicePixelRatio,2)); ren.outputColorSpace = THREE.SRGBColorSpace;
+const D={lobby:'assets/lobby.glb',hq:'assets/hq.glb',sette:'assets/world.glb',bellato:'assets/bellato.glb',cora:'assets/cora.glb',accretia:'assets/accretia.glb',goliath:'assets/goliath.glb',paimon:'assets/paimon.glb',siege:'assets/siege.glb',launcher:'assets/launcher.glb',shield:'assets/shield.glb',belphegor:'assets/belphegor.glb',baalhamon:'assets/baalhamon.glb'};
+const ld=new GLTFLoader(),sc=new THREE.Scene(); sc.background=new THREE.Color(0x131d31);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,1500),ren=new THREE.WebGLRenderer({antialias:true});
+ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputColorSpace=THREE.SRGBColorSpace;
 document.getElementById('cv').appendChild(ren.domElement);
-sc.add(new THREE.AmbientLight(0xffffff,1.8));
-const sun = new THREE.DirectionalLight(0xfff1d6,1.8); sun.position.set(30,80,25); sc.add(sun);
+sc.add(new THREE.AmbientLight(0xffffff,2)); const sun=new THREE.DirectionalLight(0xfff5e4,2); sun.position.set(40,90,30); sc.add(sun);
 
-const parse = url => new Promise((res, rej) => ld.load(url, g => {
-  g.scene.traverse(o=>{if(o.isMesh&&o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;if(m.map){m.alphaTest=.25;m.transparent=false;}m.needsUpdate=true;});}});
-  res(g);
-}, undefined, err => {
-  const e=document.getElementById('err'); e.style.display='block'; e.textContent='Gagal muat '+url; rej(err);
-}));
-
-const JOBS = {
-  bellato:['Warrior (Berserker)','Ranger (Desperado)','Spiritualist','Driver (BMAU)'],
-  cora:['Warrior (Templar)','Ranger (Adventurer)','Spiritualist (Grazier)','Warlock'],
-  accretia:['Warrior (Destroyer)','Striker (Launcher)','Specialist','Siege Master']
+const parse=u=>new Promise((res,rej)=>ld.load(u,g=>{g.scene.traverse(o=>{if(o.isMesh&&o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.side=THREE.DoubleSide;if(m.map){m.alphaTest=.25;m.transparent=false;}m.needsUpdate=true;});});res(g);},undefined,rej));
+const CLS={
+  bellato:[{n:'Warrior',d:'Petarung jarak dekat Pedang & Perisai (Berserker).'},{n:'Ranger',d:'Penembak cepat jarak jauh (Desperado).'},{n:'Spiritualist',d:'Pengguna sihir serangan & penyembuh (Holy Chandra).'},{n:'Specialist',d:'Pengemudi robot tempur raksasa BMAU Goliath.'}],
+  cora:[{n:'Warrior',d:'Ksatria pedang suci Decem (Templar).'},{n:'Ranger',d:'Pemanah lincah jarak jauh (Adventurer).'},{n:'Spiritualist',d:'Pemanggil roh Animus Paimon & sihir gelap (Grazier).'},{n:'Specialist',d:'Ahli crafting senjata & pelindung pasukan.'}],
+  accretia:[{n:'Warrior',d:'Unit tempur jarak dekat berbaja berat (Destroyer).'},{n:'Ranger',d:'Penembak spesialis Launcher & Siege Kit (Striker).'},{n:'Specialist',d:'Komandan pendukung perbaikan & turret.'},{n:'Gunner',d:'Spesialis artileri berat jarak jauh (Dementer).'}]
 };
+let mode='t',cMap='hq',race='bellato',cls=CLS.bellato[0],wpn=0,spec=false,bMax=50000,bHp=50000;
+let mObj=null,gr=[],pP=new THREE.Group(),bP=new THREE.Group(); sc.add(pP); sc.add(bP);
+let pM=null,pX=null,pA=[],aI=-1,wM=null,pet=null,petX=null,bM=null,bX=null,yaw=0,pit=.3,dst=5.5,joy={x:0,y:0};
+const rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0);
 
-let mode='title', race='bellato', job=JOBS.bellato[0], wpn=1, spec=false, bKey='belphegor', bMax=50000, bHp=50000;
-let mapObj=null, grounds=[], pPiv=new THREE.Group(), bPiv=new THREE.Group();
-sc.add(pPiv); sc.add(bPiv);
-let pMesh=null, pMix=null, pActs=[], actIdx=-1, wMesh=null, pet=null, petMix=null, bMesh=null, bMix=null;
-let yaw=0, pitch=0.3, dist=5.5, joy={x:0,y:0};
-const rc=new THREE.Raycaster(), dn=new THREE.Vector3(0,-1,0);
+function norm(o,h){o.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(o),sz=bx.getSize(new THREE.Vector3());o.scale.multiplyScalar(h/(sz.y||1));o.updateMatrixWorld(true);const b2=new THREE.Box3().setFromObject(o),c=b2.getCenter(new THREE.Vector3());o.position.set(-c.x,-b2.min.y,-c.z);}
+function playA(k,fb=0){if(!pA.length)return;let i=pA.findIndex(a=>a.getClip().name.toLowerCase().includes(k));if(i<0)i=Math.min(fb,pA.length-1);if(i===aI)return;pA.forEach(a=>a.stop());pA[i].reset().play();aI=i;}
+function snap(o){if(!gr.length)return;rc.set(o.position.clone().add(new THREE.Vector3(0,60,0)),dn);const h=rc.intersectObjects(gr,true);if(h.length)o.position.y=h[0].point.y;}
+async function setMap(k){cMap=k;if(mObj)sc.remove(mObj);gr=[];const g=await parse(D[k]);mObj=g.scene;mObj.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(mObj),c=bx.getCenter(new THREE.Vector3());mObj.position.set(-c.x,-bx.min.y,-c.z);sc.add(mObj);mObj.updateMatrixWorld(true);mObj.traverse(o=>{if(o.isMesh)gr.push(o);});}
+async function setChar(){if(pM)pP.remove(pM);pX=null;pA=[];aI=-1;let b=D[race],h=1.85;if(mode==='w'&&spec&&race!=='cora'){b=race==='accretia'?D.siege:D.goliath;h=race==='accretia'?2.4:3.6;}const g=await parse(b);pM=g.scene;norm(pM,h);pM.traverse(o=>{if(o.isMesh&&o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m.map)m.color.setHex(0x334155);});});pP.add(pM);if(g.animations?.length){pX=new THREE.AnimationMixer(pM);pA=g.animations.map(c=>pX.clipAction(c));playA('idle',0);}await setWpn();}
+async function setWpn(){if(wM){pP.remove(wM);wM=null;}if((mode==='w'&&spec&&race!=='cora')||wpn===0)return;const g=await parse(wpn===1?D.shield:D.launcher);wM=g.scene;norm(wM,1.25);wM.position.set(.45,.95,.22);wM.rotation.x=Math.PI*.35;pP.add(wM);}
+async function setBoss(k){if(bM)bP.remove(bM);bX=null;const g=await parse(D[k]);bM=g.scene;norm(bM,4.4);bP.add(bM);if(g.animations?.length){bX=new THREE.AnimationMixer(bM);bX.clipAction(g.animations[0]).play();}bHp=bMax;document.getElementById('bn').textContent='[Target] '+k.toUpperCase();updB();}
+function updB(){document.getElementById('bhp').style.width=Math.max(0,bHp/bMax*100)+'%';document.getElementById('btx').textContent=Math.max(0,Math.floor(bHp)).toLocaleString()+' / '+bMax.toLocaleString();}
+const show=id=>['s-t','s-r','ui-l','ui-w'].forEach(x=>document.getElementById(x).classList.toggle('hid',x!==id));
+const ldOn=(on,t='')=>{const e=document.getElementById('ld');e.textContent=t;e.classList.toggle('hid',!on);};
 
-function norm(o, h){
-  o.updateMatrixWorld(true);
-  const bx=new THREE.Box3().setFromObject(o), sz=bx.getSize(new THREE.Vector3());
-  o.scale.multiplyScalar(h/(sz.y||1)); o.updateMatrixWorld(true);
-  const b2=new THREE.Box3().setFromObject(o), c=b2.getCenter(new THREE.Vector3());
-  o.position.set(-c.x,-b2.min.y,-c.z);
-}
-function playA(kw, fb=0){
-  if(!pActs.length)return;
-  let i=pActs.findIndex(a=>a.getClip().name.toLowerCase().includes(kw));
-  if(i<0)i=Math.min(fb,pActs.length-1);
-  if(i===actIdx)return;
-  pActs.forEach(a=>a.stop()); pActs[i].reset().play(); actIdx=i;
-}
-function snap(o){
-  if(!grounds.length)return;
-  rc.set(o.position.clone().add(new THREE.Vector3(0,18,0)), dn);
-  const h=rc.intersectObjects(grounds,true);
-  if(h.length)o.position.y=h[0].point.y;
-}
-async function setMap(k){
-  if(mapObj)sc.remove(mapObj); grounds=[];
-  const g=await parse(D[k]); mapObj=g.scene; sc.add(mapObj);
-  mapObj.traverse(o=>{if(o.isMesh)grounds.push(o);});
-}
-async function setChar(){
-  if(pMesh)pPiv.remove(pMesh); pMix=null; pActs=[]; actIdx=-1;
-  let b=D[race], h=1.85;
-  if(mode==='world'&&spec&&race!=='cora'){b=race==='accretia'?D.siege:D.goliath; h=race==='accretia'?2.4:3.6;}
-  const g=await parse(b); pMesh=g.scene; norm(pMesh,h); pPiv.add(pMesh);
-  if(g.animations?.length){pMix=new THREE.AnimationMixer(pMesh); pActs=g.animations.map(c=>pMix.clipAction(c)); playA('idle',0);}
-  await setWpn();
-}
-async function setWpn(){
-  if(wMesh){pPiv.remove(wMesh);wMesh=null;}
-  if((mode==='world'&&spec&&race!=='cora')||wpn===0)return;
-  const g=await parse(wpn===1?D.launcher:D.shield); wMesh=g.scene; norm(wMesh,1.3);
-  wMesh.position.set(0.45,0.95,0.25); wMesh.rotation.x=Math.PI*0.35; pPiv.add(wMesh);
-}
-async function setBoss(k){
-  bKey=k; if(bMesh)bPiv.remove(bMesh); bMix=null;
-  const g=await parse(D[k]); bMesh=g.scene; norm(bMesh,4.4); bPiv.add(bMesh);
-  if(g.animations?.length){bMix=new THREE.AnimationMixer(bMesh); bMix.clipAction(g.animations[0]).play();}
-  bMax=k==='belphegor'?50000:75000; bHp=bMax;
-  document.getElementById('b-name').textContent='[Boss] '+k.toUpperCase(); updBoss();
-}
-function updBoss(){
-  document.getElementById('b-hp').style.width=Math.max(0,bHp/bMax*100)+'%';
-  document.getElementById('b-txt').textContent=Math.max(0,Math.floor(bHp)).toLocaleString()+' / '+bMax.toLocaleString();
-}
-const showScr = id => ['s-title','s-race','ui-lobby','ui-world'].forEach(x=>document.getElementById(x).classList.toggle('hid',x!==id));
-const loadBox = (on,txt='') => {const e=document.getElementById('ld');e.textContent=txt;e.classList.toggle('hid',!on);};
-
-window.goRace = () => { mode='race'; showScr('s-race'); };
-document.getElementById('b-start').onclick = window.goRace;
-
-document.querySelectorAll('.card').forEach(c=>c.onclick=async()=>{
-  race=c.dataset.r; job=JOBS[race][0];
-  document.getElementById('l-title').textContent=race.toUpperCase()+' LOBBY';
-  const jl=document.getElementById('j-list'); jl.innerHTML='';
-  JOBS[race].forEach((j,i)=>{
-    const d=document.createElement('div'); d.className='mini'+(i===0?' act':''); d.textContent=j;
-    d.onclick=()=>{jl.querySelectorAll('.mini').forEach(x=>x.classList.remove('act'));d.classList.add('act');job=j;};
-    jl.appendChild(d);
-  });
-  loadBox(true,'Memasuki Character Lobby 3D...');
-  try {
-    mode='lobby'; bPiv.visible=false; await setMap('lobby');
-    pPiv.position.set(0,0,0); snap(pPiv); pPiv.rotation.y=0; yaw=0; pitch=0.22; dist=3.8;
-    await setChar(); showScr('ui-lobby');
-  } finally { loadBox(false); }
+document.getElementById('b-go').onclick=()=>{mode='r';show('s-r');};
+document.querySelectorAll('.rc').forEach(c=>c.onclick=async()=>{
+  race=c.dataset.r;const L=CLS[race];cls=L[0];
+  document.getElementById('lt').textContent=race.toUpperCase()+' • CREATE CHARACTER';
+  const jl=document.getElementById('jl');jl.innerHTML='';document.getElementById('jd').textContent=cls.d;
+  L.forEach((it,i)=>{const d=document.createElement('div');d.className='mn'+(i===0?' act':'');d.style.textAlign='center';d.textContent=it.n;d.onclick=()=>{jl.querySelectorAll('.mn').forEach(x=>x.classList.remove('act'));d.classList.add('act');cls=it;document.getElementById('jd').textContent=it.d;};jl.appendChild(d);});
+  wpn=race==='accretia'?2:1;ldOn(true,'Memasuki Character Lobby...');mode='l';bP.visible=false;await setMap('lobby');pP.position.set(0,0,0);snap(pP);pP.rotation.y=0;yaw=0;pit=.2;dst=3.6;await setChar();ldOn(false);show('ui-l');
 });
-document.getElementById('b-race').onclick=()=>{mode='race';showScr('s-race');};
-document.getElementById('b-lwpn').onclick=async()=>{wpn=(wpn+1)%3;await setWpn();};
-document.getElementById('b-world').onclick=async()=>{
-  const nm=document.getElementById('c-name').value.trim()||'NovusHero';
-  loadBox(true,'Teleport ke Sette Desert (21 MB)...');
-  try {
-    mode='world'; spec=false; bPiv.visible=true; await setMap('world');
-    pPiv.position.set(0,0,0); snap(pPiv); bPiv.position.set(0,0,-14); snap(bPiv);
-    yaw=0; pitch=0.35; dist=6.5; await setChar(); await setBoss('belphegor');
-    document.getElementById('h-name').textContent=nm+' ['+race.toUpperCase()+']';
-    document.getElementById('h-job').textContent='Lv.55 '+job;
-    document.getElementById('l-sk4').textContent=race==='bellato'?'BMAU':(race==='cora'?'Animus':'Siege');
-    showScr('ui-world');
-  } finally { loadBox(false); }
-};
-document.getElementById('b-tolobby').onclick=async()=>{
-  loadBox(true,'Kembali ke Lobby...');
-  try {
-    mode='lobby'; spec=false; if(pet){sc.remove(pet);pet=null;} bPiv.visible=false;
-    await setMap('lobby'); pPiv.position.set(0,0,0); snap(pPiv); yaw=0; pitch=0.22; dist=3.8;
-    await setChar(); showScr('ui-lobby');
-  } finally { loadBox(false); }
-};
+document.getElementById('b-bk').onclick=()=>{mode='r';show('s-r');};
+document.getElementById('b-lw').onclick=async()=>{wpn=(wpn+1)%3;await setWpn();};
 
-function fx(pos,col,sMax=4){
-  const m=new THREE.Mesh(new THREE.SphereGeometry(.4,12,12),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.85}));
-  m.position.copy(pos).add(new THREE.Vector3(0,1.3,0)); sc.add(m); let t=0;
-  const iv=setInterval(()=>{t+=.09;m.scale.setScalar(1+t*sMax);m.material.opacity=Math.max(0,.85-t);if(t>=1){clearInterval(iv);sc.remove(m);}},25);
+async function goMap(mk){
+  const nm=document.getElementById('cn').value.trim()||'NovusHero';
+  ldOn(true,mk==='hq'?'Memasuki Markas (Bellato HQ)...':'Teleport ke Sette Desert...');
+  mode='w';spec=false;if(pet){sc.remove(pet);pet=null;}bP.visible=true;await setMap(mk);
+  pP.position.set(0,0,0);snap(pP);bP.position.set(0,0,-14);snap(bP);yaw=0;pit=.35;dst=6.5;
+  await setChar();await setBoss(mk==='hq'?'belphegor':'baalhamon');
+  document.getElementById('hn').textContent=nm+' ['+race.toUpperCase()+']';
+  document.getElementById('hj').textContent='Lv.55 '+cls.n;
+  document.getElementById('mb').textContent=mk==='hq'?'LOKASI: MARKAS (BELLATO HQ)':'LOKASI: SETTE DESERT';
+  document.getElementById('b-ms').textContent=mk==='hq'?'Portal: Ke Sette Desert':'Portal: Kembali ke Markas HQ';
+  document.getElementById('b-un').textContent=race==='bellato'?'Panggil BMAU Goliath':(race==='cora'?'Summon Animus Paimon':'Pasang Siege Kit');
+  ldOn(false);show('ui-w');
 }
-function popDmg(val,pos){
-  const v=pos.clone().add(new THREE.Vector3(0,3.2,0)).project(cam); if(v.z>1)return;
-  const el=document.createElement('div'); el.className='ft';
-  el.style.left=((v.x*.5+.5)*innerWidth-25)+'px'; el.style.top=((-v.y*.5+.5)*innerHeight)+'px';
-  el.textContent='-'+val; document.getElementById('dmg').appendChild(el); setTimeout(()=>el.remove(),800);
-}
-function hit(tp){
-  playA('atk',1); setTimeout(()=>playA('idle',0),700);
-  if(tp==='buff'){fx(pPiv.position,0x38bdf8,3.2);return;}
-  const d=pPiv.position.distanceTo(bPiv.position);
-  fx(d<14?bPiv.position:pPiv.position, tp==='aoe'?0xf97316:0xfacc15, tp==='aoe'?5.5:3);
-  if(d<14){
-    const dmg=Math.floor(((tp==='aoe'?4200:(tp==='sk'?2600:1300))+Math.random()*500)*(spec?2.2:1));
-    bHp-=dmg; popDmg(dmg,bPiv.position);
-    if(bHp<=0){fx(bPiv.position,0xff0000,8);setTimeout(()=>{bHp=bMax;updBoss();},1400);}
-    updBoss();
-  }
-}
-document.getElementById('b-wwpn').onclick=async()=>{wpn=(wpn+1)%3;await setWpn();};
-document.getElementById('b-bsw').onclick=async()=>{await setBoss(bKey==='belphegor'?'baalhamon':'belphegor');};
-document.getElementById('b-tp').onclick=()=>{pPiv.position.copy(bPiv.position).add(new THREE.Vector3(0,0,5.5));snap(pPiv);};
-document.getElementById('atk').onclick=()=>hit('atk');
-document.getElementById('sk1').onclick=()=>hit('sk');
-document.getElementById('sk2').onclick=()=>hit('aoe');
-document.getElementById('sk3').onclick=()=>hit('buff');
-document.getElementById('sk4').onclick=async()=>{
-  spec=!spec; if(pet){sc.remove(pet);pet=null;petMix=null;}
-  if(race==='cora'){if(spec){const g=await parse(D.paimon);pet=g.scene;norm(pet,2.3);pet.position.copy(pPiv.position).add(new THREE.Vector3(-1.8,0,-1.2));sc.add(pet);if(g.animations?.length){petMix=new THREE.AnimationMixer(pet);petMix.clipAction(g.animations[0]).play();}}}
-  else await setChar();
-};
-document.getElementById('sk5').onclick=()=>{pPiv.position.set(0,0,0);snap(pPiv);};
+document.getElementById('b-ew').onclick=()=>goMap('hq');
+document.getElementById('b-ms').onclick=()=>goMap(cMap==='hq'?'sette':'hq');
+document.getElementById('b-tl').onclick=async()=>{ldOn(true,'Kembali ke Lobby...');mode='l';spec=false;if(pet){sc.remove(pet);pet=null;}bP.visible=false;await setMap('lobby');pP.position.set(0,0,0);snap(pP);yaw=0;pit=.2;dst=3.6;await setChar();ldOn(false);show('ui-l');};
 
-const jz=document.getElementById('joy'), kb=document.getElementById('knob'); let jId=null;
+function fx(p,c,s=4){const m=new THREE.Mesh(new THREE.SphereGeometry(.4,12,12),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.85}));m.position.copy(p).add(new THREE.Vector3(0,1.3,0));sc.add(m);let t=0;const iv=setInterval(()=>{t+=.09;m.scale.setScalar(1+t*s);m.material.opacity=Math.max(0,.85-t);if(t>=1){clearInterval(iv);sc.remove(m);}},25);}
+function pop(v,p){const x=p.clone().add(new THREE.Vector3(0,3.2,0)).project(cam);if(x.z>1)return;const e=document.createElement('div');e.className='ft';e.style.left=((x.x*.5+.5)*innerWidth-25)+'px';e.style.top=((-x.y*.5+.5)*innerHeight)+'px';e.textContent='-'+v;document.getElementById('dmg').appendChild(e);setTimeout(()=>e.remove(),800);}
+function hit(tp){playA('atk',1);setTimeout(()=>playA('idle',0),700);if(tp==='b'){fx(pP.position,0x38bdf8,3.2);return;}const d=pP.position.distanceTo(bP.position);fx(d<14?bP.position:pP.position,tp==='a'?0xf97316:0xfacc15,tp==='a'?5.5:3);if(d<14){const dmg=Math.floor(((tp==='a'?4200:(tp==='s'?2600:1300))+Math.random()*500)*(spec?2.2:1));bHp-=dmg;pop(dmg,bP.position);if(bHp<=0){fx(bP.position,0xff0000,8);setTimeout(()=>{bHp=bMax;updB();},1400);}updB();}}
+document.getElementById('b-ww').onclick=async()=>{wpn=(wpn+1)%3;await setWpn();};
+document.getElementById('b-tp').onclick=()=>{pP.position.copy(bP.position).add(new THREE.Vector3(0,0,5.5));snap(pP);};
+document.getElementById('b-un').onclick=async()=>{spec=!spec;if(pet){sc.remove(pet);pet=null;petX=null;}if(race==='cora'){if(spec){const g=await parse(D.paimon);pet=g.scene;norm(pet,2.3);pet.position.copy(pP.position).add(new THREE.Vector3(-1.8,0,-1.2));sc.add(pet);if(g.animations?.length){petX=new THREE.AnimationMixer(pet);petX.clipAction(g.animations[0]).play();}}}else await setChar();};
+document.getElementById('atk').onclick=()=>hit('k');
+document.getElementById('s1').onclick=()=>hit('s');
+document.getElementById('s2').onclick=()=>hit('a');
+document.getElementById('s3').onclick=()=>hit('b');
+document.getElementById('s5').onclick=()=>{pP.position.set(0,0,0);snap(pP);};
+
+const jz=document.getElementById('joy'),kb=document.getElementById('knob');let jId=null;
 jz.addEventListener('touchstart',e=>{e.preventDefault();jId=e.changedTouches[0].identifier;mvJ(e.changedTouches[0]);},{passive:false});
 jz.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===jId)mvJ(t);},{passive:false});
 const endJ=e=>{for(const t of e.changedTouches)if(t.identifier===jId){jId=null;joy={x:0,y:0};kb.style.transform='translate(0,0)';}};
-jz.addEventListener('touchend',endJ); jz.addEventListener('touchcancel',endJ);
+jz.addEventListener('touchend',endJ);jz.addEventListener('touchcancel',endJ);
 function mvJ(t){const r=jz.getBoundingClientRect();let dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2),ds=Math.hypot(dx,dy);if(ds>36){dx=dx/ds*36;dy=dy/ds*36;}kb.style.transform=`translate(${dx}px,${dy}px)`;joy={x:dx/36,y:dy/36};}
-
 let cId=null,lx=0,ly=0;
 ren.domElement.addEventListener('touchstart',e=>{cId=e.changedTouches[0].identifier;lx=e.changedTouches[0].clientX;ly=e.changedTouches[0].clientY;});
-ren.domElement.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(t.identifier===cId){yaw-=(t.clientX-lx)*.008;pitch=Math.max(.08,Math.min(1.15,pitch+(t.clientY-ly)*.006));lx=t.clientX;ly=t.clientY;}});
+ren.domElement.addEventListener('touchmove',e=>{for(const t of e.changedTouches)if(t.identifier===cId){yaw-=(t.clientX-lx)*.008;pit=Math.max(.08,Math.min(1.15,pit+(t.clientY-ly)*.006));lx=t.clientX;ly=t.clientY;}});
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
 
 const clk=new THREE.Clock();
 (function loop(){
-  requestAnimationFrame(loop);
-  const dt=Math.min(clk.getDelta(),.05);
-  if(pMix)pMix.update(dt); if(bMix)bMix.update(dt); if(petMix)petMix.update(dt);
-  if(mode==='world'){
+  requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);
+  if(pX)pX.update(dt);if(bX)bX.update(dt);if(petX)petX.update(dt);
+  if(mode==='w'){
     const sp=spec?8.5:6.2;
-    if(Math.hypot(joy.x,joy.y)>.12){
-      const ang=yaw+Math.atan2(-joy.x,-joy.y); pPiv.rotation.y=ang;
-      pPiv.position.x+=Math.sin(ang)*sp*dt; pPiv.position.z+=Math.cos(ang)*sp*dt;
-      snap(pPiv); playA('run',1);
-    } else if(actIdx!==-1&&pActs[actIdx]?.getClip().name.toLowerCase().includes('run')) playA('idle',0);
-    if(pet){pet.position.lerp(pPiv.position.clone().add(new THREE.Vector3(-1.8,0,-1.5)),3*dt);snap(pet);pet.lookAt(pPiv.position.x,pet.position.y,pPiv.position.z);}
-    if(bMesh)bPiv.lookAt(pPiv.position.x,bPiv.position.y,pPiv.position.z);
+    if(Math.hypot(joy.x,joy.y)>.12){const ang=yaw+Math.atan2(-joy.x,-joy.y);pP.rotation.y=ang;pP.position.x+=Math.sin(ang)*sp*dt;pP.position.z+=Math.cos(ang)*sp*dt;snap(pP);playA('run',1);}
+    else if(aI!==-1&&pA[aI]?.getClip().name.toLowerCase().includes('run'))playA('idle',0);
+    if(pet){pet.position.lerp(pP.position.clone().add(new THREE.Vector3(-1.8,0,-1.5)),3*dt);snap(pet);pet.lookAt(pP.position.x,pet.position.y,pP.position.z);}
+    if(bM)bP.lookAt(pP.position.x,bP.position.y,pP.position.z);
   }
-  const lk=pPiv.position.clone().add(new THREE.Vector3(0,mode==='lobby'?1:(spec?2.1:1.3),0));
-  cam.position.set(lk.x+Math.sin(yaw)*Math.cos(pitch)*dist, lk.y+Math.sin(pitch)*dist, lk.z+Math.cos(yaw)*Math.cos(pitch)*dist);
-  cam.lookAt(lk); ren.render(sc,cam);
+  const lk=pP.position.clone().add(new THREE.Vector3(0,mode==='l'?1:(spec?2.1:1.3),0));
+  cam.position.set(lk.x+Math.sin(yaw)*Math.cos(pit)*dst,lk.y+Math.sin(pit)*dst,lk.z+Math.cos(yaw)*Math.cos(pit)*dst);
+  cam.lookAt(lk);ren.render(sc,cam);
 })();
 </script></body></html>
